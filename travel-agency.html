@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlux - Premium Travel Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#faf8f5;color:#0a1628;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(212,168,83,.3);color:#0a1628}
+img{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+:root{--navy:#0a1628;--navy-900:#0d1a30;--navy-700:#1e3358;--navy-500:#3d5d8a;--amber:#d4a853;--amber-l:#edc672;--amber-d:#c4933a;--coral:#e8634a;--cream:#faf8f5}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;z-index:101;background:linear-gradient(90deg,var(--amber),var(--amber-l),var(--coral));width:0;transition:width .1s linear}
+.tg{background:linear-gradient(135deg,#d4a853,#edc672,#d4a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn-p{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--amber),var(--amber-d));color:var(--navy);font-weight:600;padding:14px 32px;border-radius:9999px;font-size:15px;position:relative;overflow:hidden;transition:all .3s}
+.btn-p::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--amber-l),var(--amber));opacity:0;transition:opacity .3s;border-radius:9999px}
+.btn-p:hover::before{opacity:1}
+.btn-p span{position:relative;z-index:1}
+.btn-o{display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(212,168,83,.5);color:var(--amber);padding:12px 32px;border-radius:9999px;font-weight:600;font-size:15px;background:0 0;transition:all .3s}
+.btn-o:hover{border-color:var(--amber);background:rgba(212,168,83,.1);transform:translateY(-2px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 0;transition:all .5s}
+.nav.scrolled{background:rgba(10,22,40,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:12px 0;box-shadow:0 20px 60px rgba(10,22,40,.5)}
+.nav .c{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:0 24px}
+.nl{display:flex;align-items:center;gap:12px}
+.nl-i{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--amber),var(--amber-d));display:flex;align-items:center;justify-content:center;color:var(--navy);transition:transform .3s}
+.nl:hover .nl-i{transform:rotate(12deg)}
+.nl-t{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff}
+.nk{display:flex;align-items:center;gap:4px}
+.nb{position:relative;padding:8px 16px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);border-radius:9999px;transition:color .3s;background:0 0}
+.nb:hover,.nb.on{color:#fff}
+.nb.on::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);border-radius:9999px;z-index:-1}
+.nc{margin-left:8px}
+.nm{display:none;color:#fff;padding:8px}
+.mm{display:none;position:fixed;inset:0;z-index:40;background:rgba(10,22,40,.98);backdrop-filter:blur(30px);padding:100px 24px 40px;flex-direction:column;gap:8px}
+.mm.on{display:flex}
+.ml{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;padding:16px;border-radius:16px;color:rgba(255,255,255,.7);transition:all .3s;text-align:left;width:100%}
+.ml:hover,.ml.on{color:var(--amber);background:rgba(255,255,255,.05)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hbg{position:absolute;inset:0}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease,transform 1.5s ease;transform:scale(1.1)}
+.hs.on{opacity:1;transform:scale(1)}
+.hs img{width:100%;height:100%;object-fit:cover}
+.hov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,22,40,.88) 0%,rgba(10,22,40,.6) 40%,rgba(10,22,40,.35) 100%)}
+.hg1{position:absolute;top:80px;right:80px;width:288px;height:288px;background:rgba(212,168,83,.08);border-radius:50%;filter:blur(60px);animation:pgl 3s ease-in-out infinite}
+.hg2{position:absolute;bottom:80px;left:80px;width:384px;height:384px;background:rgba(212,168,83,.04);border-radius:50%;filter:blur(80px);animation:fl 6s ease-in-out infinite}
+.hd{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:20}
+.hdt{width:24px;height:6px;border-radius:9999px;background:rgba(255,255,255,.3);transition:all .5s;cursor:pointer}
+.hdt.on{width:48px;background:var(--amber)}
+.hc{position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:128px 24px 80px;width:100%}
+.hb{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:9999px;padding:8px 16px;margin-bottom:32px;animation:fiu .6s ease-out .3s both}
+.hb span{color:var(--amber-l);font-size:13px;font-weight:500}
+.ht{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,96px);font-weight:700;color:#fff;line-height:1.05;margin-bottom:24px;animation:fiu .8s ease-out .5s both}
+.hs2{color:rgba(255,255,255,.65);font-size:clamp(16px,2vw,20px);max-width:600px;line-height:1.7;margin-bottom:40px;animation:fiu .8s ease-out .7s both}
+.hb2{display:flex;flex-wrap:wrap;gap:16px;animation:fiu .8s ease-out .9s both}
+.hst{display:flex;flex-wrap:wrap;gap:32px 48px;margin-top:64px;animation:fiu .8s ease-out 1.2s both}
+.hsv{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#fff}
+.hsl{font-size:14px;color:rgba(255,255,255,.45);margin-top:2px}
+.hsc{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.35);font-size:11px;text-transform:uppercase;letter-spacing:.15em;z-index:20;animation:fiu .6s ease-out 2s both}
+.hsc svg{animation:bc 1.5s ease-in-out infinite}
+.mrq{background:var(--navy);padding:20px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.03)}
+.mrt{display:flex;white-space:nowrap;animation:mq 30s linear infinite;width:max-content}
+.mri{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:0 24px;color:rgba(255,255,255,.15);transition:color .3s}
+.mri:hover{color:rgba(255,255,255,.35)}
+.mrd{color:var(--amber);font-size:12px;margin:0 24px}
+.st{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.1;margin-bottom:24px}
+.sd{font-size:18px;max-width:640px;line-height:1.7}
+.tc{text-align:center}
+.mx{margin-left:auto;margin-right:auto}
+.sts{display:block;color:var(--amber-d);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:16px}
+.dsts{padding:96px 0 128px;background:var(--cream);position:relative;overflow:hidden}
+.dsts::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,83,.3),transparent)}
+.dstg{position:absolute;top:-128px;right:-128px;width:256px;height:256px;background:rgba(212,168,83,.15);border-radius:50%;filter:blur(80px)}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.dc{position:relative;border-radius:16px;overflow:hidden;background:var(--navy);cursor:pointer;transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s}
+.dc:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 30px 60px rgba(10,22,40,.3)}
+.dci{aspect-ratio:4/5;overflow:hidden;position:relative}
+.dci img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.dc:hover .dci img{transform:scale(1.1)}
+.dci::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--navy) 0%,rgba(10,22,40,.2) 50%,transparent 100%)}
+.dt{position:absolute;top:16px;left:16px;z-index:2;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:9999px;padding:4px 12px;font-size:12px;font-weight:500;color:#fff}
+.dh{position:absolute;top:16px;right:16px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);transition:all .3s}
+.dh:hover{color:var(--coral);background:rgba(255,255,255,.2);transform:scale(1.1)}
+.dp{position:absolute;bottom:16px;right:16px;z-index:2;background:var(--amber);color:var(--navy);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.di{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2}
+.dst{display:flex;gap:2px;color:var(--amber);margin-bottom:8px}
+.dstx{color:rgba(255,255,255,.5);font-size:12px;margin-left:4px}
+.dn{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.dc2{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.5);font-size:14px}
+.dov{position:absolute;inset:0;background:rgba(10,22,40,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;z-index:5}
+.dc:hover .dov{opacity:1}
+.pkgs{padding:96px 0 128px;background:var(--navy);position:relative;overflow:hidden}
+.pkgl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:rgba(212,168,83,.02);border-radius:50%;filter:blur(60px)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.pk{border-radius:16px;overflow:hidden;position:relative;background:rgba(13,26,48,.5);border:1px solid rgba(255,255,255,.05);transition:transform .4s,box-shadow .4s}
+.pk:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.pk.pop{background:linear-gradient(180deg,rgba(212,168,83,.08),rgba(13,26,48,.5));border-color:rgba(212,168,83,.2)}
+.pkbg{position:absolute;top:16px;right:16px;z-index:10;background:var(--amber);color:var(--navy);font-size:12px;font-weight:700;padding:4px 12px;border-radius:9999px}
+.pkim{aspect-ratio:16/10;overflow:hidden;position:relative}
+.pkim img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.pk:hover .pkim img{transform:scale(1.1)}
+.pkim::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--navy) 0%,transparent 60%)}
+.pkii{position:absolute;bottom:16px;left:16px;right:16px;z-index:2;display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.55);font-size:14px}
+.pkii span{display:flex;align-items:center;gap:4px}
+.pkc{padding:24px}
+.pkt{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:12px}
+.pkts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pkta{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.55);font-size:12px;padding:4px 12px;border-radius:9999px}
+.pkf{display:flex;align-items:flex-end;justify-content:space-between}
+.pko{color:rgba(255,255,255,.3);font-size:14px;text-decoration:line-through;margin-right:8px}
+.pkp{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#fff}
+.pkpr{color:rgba(255,255,255,.35);font-size:14px;margin-left:4px}
+.wus{padding:96px 0 128px;background:var(--cream)}
+.wug{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.wui{position:relative;max-width:520px;margin:0 auto}
+.wum{width:100%;aspect-ratio:1;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(10,22,40,.15)}
+.wum img{width:100%;height:100%;object-fit:cover}
+.wuf{position:absolute;bottom:-32px;right:-32px;width:192px;height:192px;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(10,22,40,.2);border:4px solid var(--cream);animation:fl 5s ease-in-out infinite}
+.wuf img{width:100%;height:100%;object-fit:cover}
+.wub{position:absolute;top:-24px;left:-24px;background:var(--amber);color:var(--navy);border-radius:16px;padding:12px 20px;box-shadow:0 10px 30px rgba(212,168,83,.3);animation:fl 4s ease-in-out infinite 1s}
+.wub .nm{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;display:block}
+.wub .tx{font-size:12px;font-weight:500}
+.wud{color:var(--navy-500);font-size:18px;margin-bottom:40px}
+.wuf2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wuf3{padding:20px;border-radius:16px;background:#fff;border:1px solid rgba(10,22,40,.04);transition:all .4s}
+.wuf3:hover{border-color:rgba(212,168,83,.4);box-shadow:0 10px 30px rgba(212,168,83,.06)}
+.wuf3-i{width:48px;height:48px;border-radius:12px;background:rgba(212,168,83,.08);color:var(--amber-d);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:all .3s}
+.wuf3:hover .wuf3-i{background:var(--amber);color:var(--navy)}
+.wuf3 h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:8px;color:var(--navy)}
+.wuf3 p{color:var(--navy-500);font-size:14px;line-height:1.6}
+.tst{padding:96px 0 128px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--cream),#fff)}
+.tsg{position:absolute;top:-128px;right:-128px;width:384px;height:384px;background:rgba(212,168,83,.15);border-radius:50%;filter:blur(80px)}
+.tsc{max-width:800px;margin:0 auto;min-height:320px;position:relative}
+.tsin{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:all .5s ease;display:none}
+.tsin.on{opacity:1;transform:translateY(0);display:block}
+.tsgl{width:100%;padding:48px;text-align:center;background:rgba(255,255,255,.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:24px;position:relative}
+.tsq{position:absolute;top:24px;left:32px;color:var(--amber);opacity:.15;font-size:48px;line-height:1}
+.tss{display:flex;justify-content:center;gap:4px;color:var(--amber);margin-bottom:24px}
+.tstx{color:var(--navy-700);font-size:18px;line-height:1.8;font-weight:500;font-style:italic;margin-bottom:32px}
+.tsa{display:flex;align-items:center;justify-content:center;gap:16px}
+.tsav{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(212,168,83,.3)}
+.tsn{font-family:'Playfair Display',serif;font-weight:600;color:var(--navy);font-size:18px}
+.tsloc{color:var(--navy-500);font-size:14px}
+.tstri{color:var(--amber-d);font-size:12px;font-weight:500;margin-top:2px}
+.tsdt{display:flex;justify-content:center;gap:12px;margin-top:32px}
+.tsdb{border-radius:9999px;transition:all .3s;cursor:pointer}
+.tsdb.on{width:40px;height:12px;background:var(--amber)}
+.tsdb:not(.on){width:12px;height:12px;background:#d1d5db}
+.tsdb:not(.on):hover{background:#9ca3af}
+.nl2{padding:96px 0 128px;position:relative;overflow:hidden}
+.nlb{position:absolute;inset:0}
+.nlb img{width:100%;height:100%;object-fit:cover}
+.nlb::after{content:'';position:absolute;inset:0;background:rgba(10,22,40,.9);backdrop-filter:blur(4px)}
+.nl2c{position:relative;z-index:10;max-width:800px;margin:0 auto;text-align:center}
+.nl2d{color:rgba(255,255,255,.5);font-size:18px;max-width:560px;margin:0 auto 40px}
+.nl2f{display:flex;gap:16px;max-width:520px;margin:0 auto}
+.nl2i{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9999px;padding:16px 24px;color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:all .3s}
+.nl2i::placeholder{color:rgba(255,255,255,.35)}
+.nl2i:focus{border-color:rgba(212,168,83,.5);background:rgba(255,255,255,.12)}
+.nl2n{color:rgba(255,255,255,.25);font-size:13px;margin-top:16px}
+.nl2ok{color:var(--amber);font-weight:600;font-size:16px;display:none}
+.ftr{background:var(--navy);border-top:1px solid rgba(255,255,255,.04);padding:64px 0 32px}
+.ftrg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;max-width:1280px;margin:0 auto;padding:0 24px;margin-bottom:48px}
+.ftrb{color:rgba(255,255,255,.35);font-size:14px;line-height:1.7;max-width:320px;margin:20px 0 24px}
+.ftrs{display:flex;gap:12px}
+.ftrso{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:12px;font-weight:600;transition:all .3s}
+.ftrso:hover{color:var(--amber);border-color:rgba(212,168,83,.3);background:rgba(212,168,83,.05)}
+.ftrc h4{font-family:'Playfair Display',serif;font-weight:600;color:#fff;margin-bottom:16px}
+.ftrc li{margin-bottom:10px}
+.ftrc a{color:rgba(255,255,255,.35);font-size:14px;transition:color .3s}
+.ftrc a:hover{color:var(--amber)}
+.ftrb2{border-top:1px solid rgba(255,255,255,.04);padding-top:24px;display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:24px 24px 0}
+.ftrbc{color:rgba(255,255,255,.25);font-size:14px}
+.ftrbl{display:flex;gap:24px}
+.ftrbl a{color:rgba(255,255,255,.25);font-size:14px;transition:color .3s}
+.ftrbl a:hover{color:var(--amber)}
+.rv{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.23,1,.32,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+@keyframes fiu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes pgl{0%,100%{box-shadow:0 0 20px rgba(212,168,83,.2)}50%{box-shadow:0 0 40px rgba(212,168,83,.5)}}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes bc{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media(max-width:1024px){.dg{grid-template-columns:repeat(2,1fr)}.pg{grid-template-columns:repeat(2,1fr)}.wug{grid-template-columns:1fr;gap:48px}.ftrg{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.nk{display:none}.nc{display:none}.nm{display:flex}.dg,.pg{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}.wuf2{grid-template-columns:1fr}.nl2f{flex-direction:column}.ftrg{grid-template-columns:1fr;gap:32px}.ftrb2{flex-direction:column;gap:16px;text-align:center}}
+@media(max-width:480px){.ht{font-size:40px}.hb2{flex-direction:column}.hb2 .btn-p,.hb2 .btn-o{width:100%}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="scroll-progress" id="sp"></div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="c">
+    <a href="#home" class="nl">
+      <div class="nl-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+      <span class="nl-t">Wander<span class="tg">lux</span></span>
+    </a>
+    <div class="nk" id="nkl">
+      <button class="nb on" data-s="home">Home</button>
+      <button class="nb" data-s="destinations">Destinations</button>
+      <button class="nb" data-s="packages">Packages</button>
+      <button class="nb" data-s="testimonials">Reviews</button>
+      <button class="nb" data-s="contact">Contact</button>
+    </div>
+    <a href="#contact" class="btn-p nc"><span>Book Now</span></a>
+    <button class="nm" id="mt" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+  </div>
+</nav>
+<div class="mm" id="mm">
+  <button class="ml on" data-s="home">Home</button>
+  <button class="ml" data-s="destinations">Destinations</button>
+  <button class="ml" data-s="packages">Packages</button>
+  <button class="ml" data-s="testimonials">Reviews</button>
+  <button class="ml" data-s="contact">Contact</button>
+  <a href="#contact" class="btn-p" style="margin-top:16px;text-align:center" onclick="document.getElementById('mm').classList.remove('on')"><span>Book Your Journey</span></a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hbg">
+    <div class="hs on"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1920&q=80&auto=format" alt="Maldives"></div>
+    <div class="hs"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1920&q=80&auto=format" alt="Santorini"></div>
+    <div class="hs"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format" alt="Swiss Alps"></div>
+    <div class="hov"></div>
+    <div class="hg1"></div><div class="hg2"></div>
+  </div>
+  <div class="hd" id="hd">
+    <button class="hdt on" data-sl="0"></button>
+    <button class="hdt" data-sl="1"></button>
+    <button class="hdt" data-sl="2"></button>
+  </div>
+  <div class="hc">
+    <div class="hb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg><span>Award-Winning Travel Agency 2026</span></div>
+    <h1 class="ht">Discover the<br><span class="tg" style="font-style:italic">Extraordinary</span></h1>
+    <p class="hs2">Curated luxury journeys to the world's most breathtaking destinations. Every detail, thoughtfully crafted. Every moment, unforgettable.</p>
+    <div class="hb2">
+      <a href="#destinations" class="btn-p"><span>Explore Destinations</span></a>
+      <a href="#packages" class="btn-o">View Packages</a>
+    </div>
+    <div class="hst">
+      <div><div class="hsv">50K+</div><div class="hsl">Happy Travelers</div></div>
+      <div><div class="hsv">120+</div><div class="hsl">Destinations</div></div>
+      <div><div class="hsv">98%</div><div class="hsl">Satisfaction Rate</div></div>
+      <div><div class="hsv">15+</div><div class="hsl">Years Experience</div></div>
+    </div>
+  </div>
+  <div class="hsc"><span>Scroll to explore</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mrq"><div class="mrt">
+<span class="mri">Maldives</span><span class="mrd">&#10022;</span><span class="mri">Santorini</span><span class="mrd">&#10022;</span><span class="mri">Bali</span><span class="mrd">&#10022;</span><span class="mri">Paris</span><span class="mrd">&#10022;</span><span class="mri">Swiss Alps</span><span class="mrd">&#10022;</span><span class="mri">Bora Bora</span><span class="mrd">&#10022;</span><span class="mri">Tokyo</span><span class="mrd">&#10022;</span><span class="mri">Machu Picchu</span><span class="mrd">&#10022;</span><span class="mri">Iceland</span><span class="mrd">&#10022;</span><span class="mri">Safari</span><span class="mrd">&#10022;</span><span class="mri">New Zealand</span><span class="mrd">&#10022;</span><span class="mri">Cuba</span><span class="mrd">&#10022;</span>
+<span class="mri">Maldives</span><span class="mrd">&#10022;</span><span class="mri">Santorini</span><span class="mrd">&#10022;</span><span class="mri">Bali</span><span class="mrd">&#10022;</span><span class="mri">Paris</span><span class="mrd">&#10022;</span><span class="mri">Swiss Alps</span><span class="mrd">&#10022;</span><span class="mri">Bora Bora</span><span class="mrd">&#10022;</span><span class="mri">Tokyo</span><span class="mrd">&#10022;</span><span class="mri">Machu Picchu</span><span class="mrd">&#10022;</span><span class="mri">Iceland</span><span class="mrd">&#10022;</span><span class="mri">Safari</span><span class="mrd">&#10022;</span><span class="mri">New Zealand</span><span class="mrd">&#10022;</span><span class="mri">Cuba</span><span class="mrd">&#10022;</span>
+</div></div>
+
+<!-- DESTINATIONS -->
+<section class="dsts" id="destinations">
+  <div class="dstg"></div>
+  <div class="c tc">
+    <span class="sts rv">Featured Destinations</span>
+    <h2 class="st rv rd1">Where Will Your<br><span class="tg" style="font-style:italic">Next Adventure</span> Take You?</h2>
+    <p class="sd mx rv rd2" style="color:var(--navy-500)">From tropical paradises to cultural capitals, explore our handpicked collection of extraordinary destinations.</p>
+  </div>
+  <div class="c">
+    <div class="dg" id="dg"></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="pkgs" id="packages">
+  <div class="pkgl"></div>
+  <div class="c tc">
+    <span class="sts rv" style="color:var(--amber)">Curated Packages</span>
+    <h2 class="st rv rd1" style="color:#fff">Journey Packages<br><span class="tg" style="font-style:italic">Tailored for You</span></h2>
+    <p class="sd mx rv rd2" style="color:rgba(255,255,255,.45)">All-inclusive packages designed to give you the perfect blend of adventure, relaxation, and cultural immersion.</p>
+  </div>
+  <div class="c">
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="wus" id="whyus">
+  <div class="c">
+    <div class="wug">
+      <div class="wui rv">
+        <div class="wum"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80&auto=format" alt="Resort"></div>
+        <div class="wuf"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80&auto=format" alt="Pool"></div>
+        <div class="wub"><span class="nm">15+</span><span class="tx">Years of Excellence</span></div>
+      </div>
+      <div>
+        <span class="sts rv">Why Wanderlux</span>
+        <h2 class="st rv rd1">Travel With<br><span class="tg" style="font-style:italic">Confidence</span></h2>
+        <p class="wud rv rd2">We go beyond booking trips &mdash; we craft experiences that transform your perspective on the world.</p>
+        <div class="wuf2" id="wf"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="tst" id="testimonials">
+  <div class="tsg"></div>
+  <div class="c tc">
+    <span class="sts rv">Traveler Stories</span>
+    <h2 class="st rv rd1">What Our Travelers<br><span class="tg" style="font-style:italic">Have to Say</span></h2>
+  </div>
+  <div class="c">
+    <div class="tsc" id="tsc"></div>
+    <div class="tsdt" id="tsdt"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl2" id="contact">
+  <div class="nlb"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80&auto=format" alt="Beach"></div>
+  <div class="nl2c">
+    <span class="sts rv" style="color:var(--amber)">Start Your Journey</span>
+    <h2 class="st rv rd1" style="color:#fff">Ready for Your Next<br><span class="tg" style="font-style:italic">Adventure?</span></h2>
+    <p class="nl2d rv rd2">Subscribe to receive exclusive deals, travel inspiration, and early access to our curated packages.</p>
+    <form class="nl2f rv rd3" onsubmit="event.preventDefault();document.getElementById('nlok').style.display='block';document.getElementById('nlfi').style.display='none'">
+      <input class="nl2i" id="nlfi" type="email" placeholder="Enter your email address" required>
+      <span class="nl2ok" id="nlok">&#10003; Subscribed!</span>
+      <button type="submit" class="btn-p" style="white-space:nowrap"><span>Get Inspired</span></button>
+    </form>
+    <p class="nl2n rv rd3">Join 50,000+ travelers. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="ftrg">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div class="nl-i" style="width:36px;height:36px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+        <span class="nl-t">Wander<span class="tg">lux</span></span>
+      </div>
+      <p class="ftrb">Crafting extraordinary travel experiences since 2011. We believe every journey should be as unique as the traveler taking it.</p>
+      <div class="ftrs">
+        <a href="#" class="ftrso">I</a><a href="#" class="ftrso">T</a><a href="#" class="ftrso">F</a><a href="#" class="ftrso">Y</a>
+      </div>
+    </div>
+    <div class="ftrc">
+      <h4>Destinations</h4>
+      <ul><li><a href="#">Maldives</a></li><li><a href="#">Santorini</a></li><li><a href="#">Bali</a></li><li><a href="#">Paris</a></li><li><a href="#">Swiss Alps</a></li><li><a href="#">Bora Bora</a></li></ul>
+    </div>
+    <div class="ftrc">
+      <h4>Company</h4>
+      <ul><li><a href="#">About Us</a></li><li><a href="#">Our Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Blog</a></li></ul>
+    </div>
+    <div class="ftrc">
+      <h4>Support</h4>
+      <ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+    </div>
+  </div>
+  <div class="ftrb2">
+    <p class="ftrbc">&copy; 2026 Wanderlux Travel. All rights reserved.</p>
+    <div class="ftrbl"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+// Destination data with reliable Unsplash image IDs
+const dests = [
+  { name: "Maldives", country: "Indian Ocean", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80&auto=format", price: 2499, rating: 4.9, tag: "Beach Paradise", stars: 5 },
+  { name: "Santorini", country: "Greece", img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80&auto=format", price: 1899, rating: 4.8, tag: "Romantic Escape", stars: 5 },
+  { name: "Bali", country: "Indonesia", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80&auto=format", price: 1599, rating: 4.7, tag: "Cultural Journey", stars: 4 },
+  { name: "Paris", country: "France", img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format", price: 2199, rating: 4.8, tag: "City of Lights", stars: 5 },
+  { name: "Swiss Alps", country: "Switzerland", img: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80&auto=format", price: 2799, rating: 4.9, tag: "Mountain Retreat", stars: 5 },
+  { name: "Bora Bora", country: "French Polynesia", img: "https://images.unsplash.com/photo-1589197331516-4d84b72ebde3?w=800&q=80&auto=format", price: 3499, rating: 5, tag: "Ultimate Luxury", stars: 5 }
+];
+
+// Package data
+const pkgs = [
+  { title: "Tropical Bliss", dest: "Maldives", dur: "7 Days / 6 Nights", price: 2499, orig: 3199, img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80&auto=format", tags: ["5\u2605 Resort", "All-Inclusive", "Private Villa", "Spa Treatment"], pop: true },
+  { title: "European Romance", dest: "Paris & Santorini", dur: "10 Days / 9 Nights", price: 3499, orig: 4299, img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80&auto=format", tags: ["4\u2605 Hotels", "Guided Tours", "Wine Tasting", "Sunset Cruise"], pop: false },
+  { title: "Mountain Explorer", dest: "Swiss Alps", dur: "8 Days / 7 Nights", price: 2799, orig: 3499, img: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80&auto=format", tags: ["Chalet Stay", "Ski Pass", "Mountain Train", "Gourmet Dining"], pop: false }
+];
+
+// Features data
+const features = [
+  { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', title: "Trusted & Secure", desc: "100% secure bookings with flexible cancellation policies. Your peace of mind is our priority." },
+  { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>', title: "Expert Curation", desc: "Our travel designers personally vet every destination, hotel, and experience for quality." },
+  { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>', title: "24/7 Concierge", desc: "Dedicated travel concierge available around the clock for any assistance during your trip." },
+  { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>', title: "Unique Experiences", desc: "Access exclusive events, private tours, and hidden gems not available to regular tourists." }
+];
+
+// Testimonials data
+const testis = [
+  { name: "Sarah Mitchell", loc: "New York, USA", trip: "Maldives Honeymoon", text: "Wanderlux made our honeymoon absolutely magical. The Maldives trip was beyond our wildest dreams \u2014 crystal clear waters, stunning villa, and impeccable service.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80&auto=format" },
+  { name: "James Chen", loc: "London, UK", trip: "Swiss Alps Adventure", text: "From start to finish, everything was perfectly curated. The Swiss Alps package was the adventure of a lifetime. Already planning our next trip with Wanderlux!", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80&auto=format" },
+  { name: "Amara Okafor", loc: "Lagos, Nigeria", trip: "Bali Cultural Tour", text: "The attention to detail is incredible. Every restaurant recommendation, every hidden gem they shared \u2014 it felt like traveling with a knowledgeable friend.", avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&q=80&auto=format" },
+  { name: "Marco Rossi", loc: "Milan, Italy", trip: "Greek Islands Escape", text: "We\u2019ve used many travel agencies, but Wanderlux is in a league of its own. The Santorini sunset experience they arranged was pure poetry.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80&auto=format" }
+];
+
+// SVG icons
+const sSVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const sHalf = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" opacity="0.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const pSVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+const hSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+const cSVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>';
+
+// Render destinations
+const dg = document.getElementById("dg");
+dests.forEach((d, i) => {
+  const st = Array(d.stars).fill(sSVG).join("") + (d.stars < 5 ? sHalf : "");
+  dg.innerHTML += '<div class="dc rv rd' + (i % 3 + 1) + '"><div class="dci"><img src="' + d.img + '" alt="' + d.name + '" loading="lazy"></div><div class="dt">' + d.tag + '</div><button class="dh" aria-label="Save">' + hSVG + '</button><div class="dp">From $' + d.price.toLocaleString() + '</div><div class="di"><div class="dst">' + st + '<span class="dstx">' + d.rating + '</span></div><h3 class="dn">' + d.name + '</h3><div class="dc2">' + pSVG + " " + d.country + '</div></div><div class="dov"><button class="btn-p"><span>View Details</span></button></div></div>';
+});
+
+// Render packages
+const pg = document.getElementById("pg");
+pkgs.forEach((p, i) => {
+  const tg = p.tags.map(t => '<span class="pkta">' + t + "</span>").join("");
+  pg.innerHTML += '<div class="pk rv rd' + (i + 1) + '">' + (p.pop ? '<div class="pkbg">Most Popular</div>' : '') + '<div class="pkim"><img src="' + p.img + '" alt="' + p.title + '" loading="lazy"><div class="pkii"><span>' + pSVG + " " + p.dest + '</span><span>\u2022</span><span>' + cSVG + " " + p.dur + '</span></div></div><div class="pkc"><h3 class="pkt">' + p.title + '</h3><div class="pkts">' + tg + '</div><div class="pkf"><div><span class="pko">$' + p.orig.toLocaleString() + '</span><span class="pkp">$' + p.price.toLocaleString() + '</span><span class="pkpr">/ person</span></div><button class="btn-p"><span>Book Now</span></button></div></div></div>';
+});
+
+// Render features
+const wf = document.getElementById("wf");
+features.forEach((f, i) => {
+  wf.innerHTML += '<div class="wuf3 rv rd' + (i + 1) + '"><div class="wuf3-i">' + f.icon + "</div><h4>" + f.title + "</h4><p>" + f.desc + "</p></div>";
+});
+
+// Render testimonials
+const tsc = document.getElementById("tsc"), tsdt = document.getElementById("tsdt");
+testis.forEach((t, i) => {
+  tsc.innerHTML += '<div class="tsin' + (i === 0 ? " on" : "") + '"><div class="tsgl"><div class="tsq">\u201C</div><div class="tss">' + Array(5).fill(sSVG).join("") + '</div><p class="tstx">\u201C' + t.text + '\u201D</p><div class="tsa"><img class="tsav" src="' + t.avatar + '" alt="' + t.name + '"><div><div class="tsn">' + t.name + '</div><div class="tsloc">' + t.loc + '</div><div class="tstri">' + t.trip + "</div></div></div></div></div>";
+  tsdt.innerHTML += '<button class="tsdb' + (i === 0 ? " on" : "") + '" data-ti="' + i + '"></button>';
+});
+
+// Testimonial rotation
+let at = 0;
+function sT(i) {
+  document.querySelectorAll(".tsin").forEach((e, j) => { e.classList.toggle("on", j === i); });
+  document.querySelectorAll(".tsdb").forEach((e, j) => { e.classList.toggle("on", j === i); });
+  at = i;
+}
+tsdt.addEventListener("click", e => { if (e.target.dataset.ti !== undefined) sT(+e.target.dataset.ti); });
+setInterval(() => { sT((at + 1) % testis.length); }, 5000);
+
+// Hero slideshow
+let sl = 0;
+const slides = document.querySelectorAll(".hs"), hdots = document.querySelectorAll(".hdt");
+function sS(i) {
+  slides.forEach(s => s.classList.remove("on"));
+  hdots.forEach(d => d.classList.remove("on"));
+  slides[i].classList.add("on");
+  hdots[i].classList.add("on");
+  sl = i;
+}
+hdots.forEach(d => d.addEventListener("click", () => sS(+d.dataset.sl)));
+setInterval(() => { sS((sl + 1) % slides.length); }, 6000);
+
+// Navigation
+const nav = document.getElementById("nav"), secs = ["home", "destinations", "packages", "testimonials", "contact"];
+window.addEventListener("scroll", () => {
+  nav.classList.toggle("scrolled", window.scrollY > 50);
+  const sp = window.scrollY + 200;
+  for (let i = secs.length - 1; i >= 0; i--) {
+    const el = document.getElementById(secs[i]);
+    if (el && sp >= el.offsetTop) {
+      document.querySelectorAll(".nb").forEach(b => b.classList.toggle("on", b.dataset.s === secs[i]));
+      document.querySelectorAll(".ml").forEach(b => b.classList.toggle("on", b.dataset.s === secs[i]));
+      break;
+    }
+  }
+  const mx = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById("sp").style.width = (window.scrollY / mx * 100) + "%";
+});
+
+function sc(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("mm").classList.remove("on");
+}
+document.querySelectorAll(".nb,.ml[data-s]").forEach(b => b.addEventListener("click", () => sc(b.dataset.s)));
+document.getElementById("mt").addEventListener("click", () => { document.getElementById("mm").classList.add("on"); });
+
+// Scroll animations
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add("vis"); });
+}, { threshold: .1, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".rv").forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
